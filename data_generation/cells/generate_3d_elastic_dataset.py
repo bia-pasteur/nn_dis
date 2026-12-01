@@ -12,8 +12,8 @@ from data_generation.cells.src.config import ThreeDimsSimuParams
 from data_generation.cells.src.imaging.generator import (
     create_image_simu_3d,
 )
-from data_generation.fractals.utils_fractals import (
-    rigid_displacement_and_warp,
+from data_generation.utils import (
+    rigid_displacement,
 )
 
 
@@ -127,7 +127,7 @@ def create_3d_elastic_cell_image(
     img = tifffile.imread(warped_image_path)
     img = np.clip(img / (img[0].max() + 1e-8), 0, 1).astype(np.float32)
     shape = img.shape
-    displacement = rigid_displacement_and_warp(
+    displacement = rigid_displacement(
         image=img[1],
         alpha_min=-10,
         alpha_max=10,

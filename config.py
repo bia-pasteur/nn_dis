@@ -1,7 +1,6 @@
 """Configuration files"""
 
 from dataclasses import dataclass
-from typing import List
 
 
 @dataclass
@@ -77,7 +76,7 @@ class SubsetParams:
 
     dataset_root: str
     source_folder: str = "train"
-    sizes: List[int] | None = None
+    sizes: list[int] | None = None
     seed: int = 42
 
 
@@ -104,7 +103,7 @@ class TrainConfig:
     beta_param: float
     gt_param: float
     gpu: int
-    features: List[int]
+    features: list[int]
     model_type: str
     flow_multiplier: float
     save_every: int
@@ -264,3 +263,33 @@ class SaveParams:
 
     folder: str
     save_path: str
+
+
+@dataclass
+class GelParams:
+    """Parameters for gel images"""
+
+    nz: int
+    ny: int
+    nx: int
+    radius_min: float
+    radius_max: float
+    intensity_min: float
+    intensity_max: float
+    n_beads: list[int]
+    seeds: int
+    save_path: str
+    noise_std: float | None
+    blur_sigma: list[float] | None
+    sigma_gaussian_min: float | None
+    sigma_gaussian_max: float | None
+    alpha_gaussian_min: float | None
+    alpha_gaussian_max: float | None
+    alpha_rigid_min: float | None
+    alpha_rigid_max: float | None
+    beta_rigid_min: float | None
+    beta_rigid_max: float | None
+    gamma_rigid_min: float | None
+    gamma_rigid_max: float | None
+    translation_min: float | None
+    translation_max: float | None

@@ -10,7 +10,8 @@ from experiments.src.plot_functions import save_scatter_comparison
 FOLDER_SYNTH_IMG = Path("/Users/josephinelahmani/Desktop/data/dataset_3d")
 PATH_OF_RESULTS = Path("/Users/josephinelahmani/Desktop/nn_dis/data/computed_flows")
 PATHS_TO_MODELS = {
-    "train 14_ter": "/Users/josephinelahmani/Desktop/nn_dis/results//train_14_ter"
+    "train 14_ter": "/Users/josephinelahmani/Desktop/nn_dis/results//train_14_ter",
+    "train 24": "/Users/josephinelahmani/Desktop/nn_dis/results//train_24",
 }
 OF_FUNCTIONS = ["fista", "hs", "tvl1", "ilk"]
 SAVE_DIR_PLOTS = Path("/Users/josephinelahmani/Desktop/nn_dis/results/plots")

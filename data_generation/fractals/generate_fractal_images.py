@@ -5,12 +5,12 @@ import numpy as np
 from scipy.interpolate import griddata
 
 from config import FractalParams
-from data_generation.fractals.utils_fractals import (
+from data_generation.utils import (
     generate_fractal_image,
     generate_pyvista_perlin_displacement,
     generate_random_gaussian_displacement,
-    rigid_and_gaussian_warp,
-    rigid_displacement_and_warp,
+    rigid_and_gaussian_displacement,
+    rigid_displacement,
 )
 
 
@@ -161,7 +161,7 @@ def create_full_fractal_image(
 
     if has_all_rigid:
         if has_all_gaussian:
-            u = rigid_and_gaussian_warp(
+            u = rigid_and_gaussian_displacement(
                 image=fractal_img,
                 alpha_min=alpha_rigid_min,
                 alpha_max=alpha_rigid_max,
@@ -179,7 +179,7 @@ def create_full_fractal_image(
                 scale_z=shape[1] / shape[0],
             )
         else:
-            u = rigid_displacement_and_warp(
+            u = rigid_displacement(
                 image=fractal_img,
                 alpha_min=alpha_rigid_min,
                 alpha_max=alpha_rigid_max,
@@ -233,13 +233,11 @@ def create_full_fractal_image(
     new_y = grid_y + u[1]
     new_x = grid_x + u[2]
 
-    destination_points = np.column_stack(
-        [
-            new_z.ravel(),
-            new_y.ravel(),
-            new_x.ravel(),
-        ]
-    )
+    destination_points = np.column_stack([
+        new_z.ravel(),
+        new_y.ravel(),
+        new_x.ravel(),
+    ])
 
     values = fractal_img.ravel()
 

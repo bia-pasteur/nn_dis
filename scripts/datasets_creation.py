@@ -110,16 +110,16 @@ def main(dataset_creation: DatasetCreation):
         ]
 
         # Split indices into train (70%), and temporary holdout (30%)
-        train_idx, tmp_idx = train_test_split(
+        train_idx, val_idx = train_test_split(
             frame_pairs, test_size=0.3, random_state=dataset_creation.seed
         )
-        # Split the temporary holdout equally into validation (15%) and test (15%)
-        val_idx, test_idx = train_test_split(
-            tmp_idx, test_size=0.5, random_state=dataset_creation.seed
-        )
+        # # Split the temporary holdout equally into validation (15%) and test (15%)
+        # val_idx, test_idx = train_test_split(
+        #     tmp_idx, test_size=0.5, random_state=dataset_creation.seed
+        # )
 
         # Map each split name to its corresponding frame indices
-        split_map = {"train": train_idx, "val": val_idx, "test": test_idx}
+        split_map = {"train": train_idx, "val": val_idx}  # , "test": test_idx}
 
         # Iterate over each split and save the corresponding image pairs
         for split_name, pairs in split_map.items():

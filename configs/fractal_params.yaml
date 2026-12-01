@@ -1,6 +1,6 @@
 fractal_params:
-  save_dir: data/test #'/pasteur/helix/projects/bia/jlahmani/data/fractals/rigid_gaussian_bigger/all_data'
-  seeds: 100
+  save_dir: '/Users/josephinelahmani/helix_mount/data/fractals_gels/all_data'
+  seeds: 62
   nb_functions: [10, 11, 12, 13, 14, 15, 16, 17, 18]
   nb_iterations: 500000
   min_singular_value: 0.1

@@ -210,7 +210,7 @@ def rotation_matrix(alpha: float, beta: float, gamma: float) -> np.ndarray:
     )
 
 
-def rigid_displacement_and_warp(
+def rigid_displacement(
     image: np.ndarray,
     alpha_min: float,
     alpha_max: float,
@@ -271,13 +271,11 @@ def rigid_displacement_and_warp(
     y = yy
     z = zz * scale_z
 
-    center = np.array(
-        [
-            (nx - 1) / 2.0,
-            (ny - 1) / 2.0,
-            (nz - 1) * scale_z / 2.0,
-        ]
-    )
+    center = np.array([
+        (nx - 1) / 2.0,
+        (ny - 1) / 2.0,
+        (nz - 1) * scale_z / 2.0,
+    ])
 
     coords_1 = np.stack([x, y, z], axis=0)  # (3, nz, ny, nx)
 
@@ -366,6 +364,73 @@ def generate_pyvista_perlin_displacement(
     return np.stack([uz, uy, ux], axis=0)
 
 
+# def generate_random_gaussian_displacement(
+#     shape: list[int],
+#     sigma_min: float,
+#     sigma_max: float,
+#     alpha_min: float,
+#     alpha_max: float,
+#     scale_z: float,
+#     rng: np.random.Generator,
+# ):
+#     """
+#     Create a displacement field from Gaussian-filtered noise.
+
+#     White noise filtered with a Gaussian kernel of sigma, normalized to a max
+#     absolute value of alpha; three independent fields, one per component.
+
+#     Args:
+#         shape (list[int]): (nz, ny, nx) shape of the output field.
+#         sigma_min (float): Minimum Gaussian filter sigma.
+#         sigma_max (float): Maximum Gaussian filter sigma.
+#         alpha_min (float): Minimum max displacement magnitude per component.
+#         alpha_max (float): Maximum max displacement magnitude per component.
+#         scale_z (float): Physical size of a z voxel relative to an x/y voxel.
+#         rng (np.random.Generator): Random generator for reproducibility.
+
+#     Returns:
+#         np.ndarray: (3, nz, ny, nx) displacement field (uz, uy, ux), in voxels.
+#     """
+#     assert alpha_min < alpha_max and sigma_min < sigma_max, (
+#         "Min values must be inferior to max values, check config file !"
+#     )
+#     assert len(shape) == 3
+
+#     sigma = rng.uniform(sigma_min, sigma_max)
+#     alpha = rng.uniform(alpha_min, alpha_max)
+
+#     def smooth_and_normalize() -> np.ndarray:
+#         field = gaussian_filter(
+#             rng.standard_normal(shape),
+#             sigma=sigma,
+#             mode="reflect",
+#         )
+
+#         field = field / (np.max(np.abs(field)) + 1e-8)
+#         field = field * alpha
+
+#         return field
+
+#     uz = smooth_and_normalize() / scale_z
+#     uy = smooth_and_normalize()
+#     ux = smooth_and_normalize()
+
+#     return np.stack([uz, uy, ux], axis=0)
+
+
+def filtered_noise_std(sigma: tuple[float, ...], truncate: float = 4.0) -> float:
+    var = 1.0
+    for s in sigma:
+        if s <= 0:
+            continue
+        r = int(truncate * s + 0.5)
+        x = np.arange(-r, r + 1)
+        k = np.exp(-0.5 * (x / s) ** 2)
+        k /= k.sum()
+        var *= np.sum(k**2)
+    return np.sqrt(var)
+
+
 def generate_random_gaussian_displacement(
     shape: list[int],
     sigma_min: float,
@@ -374,48 +439,31 @@ def generate_random_gaussian_displacement(
     alpha_max: float,
     scale_z: float,
     rng: np.random.Generator,
-):
-    """
-    Create a displacement field from Gaussian-filtered noise.
-
-    White noise filtered with a Gaussian kernel of sigma, normalized to a max
-    absolute value of alpha; three independent fields, one per component.
-
-    Args:
-        shape (list[int]): (nz, ny, nx) shape of the output field.
-        sigma_min (float): Minimum Gaussian filter sigma.
-        sigma_max (float): Maximum Gaussian filter sigma.
-        alpha_min (float): Minimum max displacement magnitude per component.
-        alpha_max (float): Maximum max displacement magnitude per component.
-        scale_z (float): Physical size of a z voxel relative to an x/y voxel.
-        rng (np.random.Generator): Random generator for reproducibility.
-
-    Returns:
-        np.ndarray: (3, nz, ny, nx) displacement field (uz, uy, ux), in voxels.
-    """
-    assert alpha_min < alpha_max and sigma_min < sigma_max, (
-        "Min values must be inferior to max values, check config file !"
+    truncate: float = 4.0,
+) -> np.ndarray:
+    assert sigma_min <= sigma_max and alpha_min <= alpha_max, (
+        "Min values must be <= max values, check config file!"
     )
     assert len(shape) == 3
 
     sigma = rng.uniform(sigma_min, sigma_max)
     alpha = rng.uniform(alpha_min, alpha_max)
 
-    def smooth_and_normalize() -> np.ndarray:
-        field = gaussian_filter(
-            rng.standard_normal(shape),
-            sigma=sigma,
-            mode="reflect",
-        )
+    sigma_vox = (sigma / scale_z, sigma, sigma)
+    std_theory = filtered_noise_std(sigma_vox, truncate)
 
-        field = field / (np.max(np.abs(field)) + 1e-8)
-        field = field * alpha
+    pad = [int(truncate * s + 0.5) for s in sigma_vox]
+    padded_shape = [n + 2 * p for n, p in zip(shape, pad)]
+    crop = tuple(slice(p, p + n) for p, n in zip(pad, shape))
 
-        return field
+    def grf() -> np.ndarray:
+        noise = rng.standard_normal(padded_shape)
+        field = gaussian_filter(noise, sigma=sigma_vox, mode="wrap", truncate=truncate)
+        return field[crop] / std_theory
 
-    uz = smooth_and_normalize() / scale_z
-    uy = smooth_and_normalize()
-    ux = smooth_and_normalize()
+    uz = alpha * grf() / scale_z
+    uy = alpha * grf()
+    ux = alpha * grf()
 
     return np.stack([uz, uy, ux], axis=0)
 
@@ -436,8 +484,6 @@ def rigid_and_gaussian_warp(
     alpha_gaussian_min: float,
     alpha_gaussian_max: float,
     scale_z: float,
-    order: int = 3,
-    mode: str = "reflect",
 ):
     """
     Create a displacement field combining a rigid and a Gaussian transform.
@@ -479,7 +525,93 @@ def rigid_and_gaussian_warp(
         and alpha_gaussian_min < alpha_gaussian_max
     ), "Min values must be inferior to max values, check config file !"
 
-    u_rigid = rigid_displacement_and_warp(
+    u_rigid = rigid_displacement(
+        image=image,
+        alpha_min=alpha_min,
+        alpha_max=alpha_max,
+        beta_min=beta_min,
+        beta_max=beta_max,
+        gamma_min=gamma_min,
+        gamma_max=gamma_max,
+        translation_min=translation_min,
+        translation_max=translation_max,
+        rng=rng,
+        scale_z=scale_z,
+    )
+
+    u_gaussian = generate_random_gaussian_displacement(
+        shape=shape,
+        sigma_min=sigma_gaussian_min,
+        sigma_max=sigma_gaussian_max,
+        alpha_min=alpha_gaussian_min,
+        alpha_max=alpha_gaussian_max,
+        scale_z=scale_z,
+        rng=rng,
+    )
+
+    u = u_rigid + u_gaussian
+
+    return u
+
+
+def rigid_and_gaussian_displacement(
+    image: np.ndarray,
+    rng: np.random.Generator,
+    alpha_min: float,
+    alpha_max: float,
+    beta_min: float,
+    beta_max: float,
+    gamma_min: float,
+    gamma_max: float,
+    translation_min: float,
+    translation_max: float,
+    sigma_gaussian_min: float,
+    sigma_gaussian_max: float,
+    alpha_gaussian_min: float,
+    alpha_gaussian_max: float,
+    scale_z: float,
+):
+    """
+    Create a displacement field combining a rigid and a Gaussian transform.
+
+    The two fields are computed independently and summed; see
+    rigid_displacement_and_warp and generate_random_gaussian_displacement.
+
+    Args:
+        image (np.ndarray): (nz, ny, nx) image.
+        rng (np.random.Generator): Random generator for reproducibility.
+        alpha_min (float): Rigid minimum rotation angle around z (degrees).
+        alpha_max (float): Rigid maximum rotation angle around z (degrees).
+        beta_min (float): Rigid minimum rotation angle around y (degrees).
+        beta_max (float): Rigid maximum rotation angle around y (degrees).
+        gamma_min (float): Rigid minimum rotation angle around x (degrees).
+        gamma_max (float): Rigid maximum rotation angle around x (degrees).
+        translation_min (float): Rigid minimum translation per axis (voxels).
+        translation_max (float): Rigid maximum translation per axis (voxels).
+        sigma_gaussian_min (float): Gaussian minimum filter sigma.
+        sigma_gaussian_max (float): Gaussian maximum filter sigma.
+        alpha_gaussian_min (float): Gaussian minimum max displacement magnitude.
+        alpha_gaussian_max (float): Gaussian maximum max displacement magnitude.
+        scale_z (float): Physical size of a z voxel relative to an x/y voxel.
+        order (int, optional): Unused (kept for API compatibility). Defaults to 3.
+        mode (str, optional): Unused (kept for API compatibility). Defaults to "reflect".
+
+    Returns:
+        np.ndarray: (3, nz, ny, nx) displacement field (uz, uy, ux), in voxels,
+        equal to rigid + Gaussian.
+    """
+    shape = image.shape
+
+    assert (
+        alpha_min < alpha_max
+        and beta_min < beta_max
+        and gamma_min < gamma_max
+        and translation_min < translation_max
+        and sigma_gaussian_min < sigma_gaussian_max
+        and alpha_gaussian_min < alpha_gaussian_max
+    ), "Min values must be inferior to max values, check config file !"
+
+    u_rigid = rigid_displacement(
         image=image,
         alpha_min=alpha_min,
         alpha_max=alpha_max,
