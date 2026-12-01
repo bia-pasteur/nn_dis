@@ -250,7 +250,7 @@ def create_full_fractal_image(
     )
 
     img = np.stack([fractal_img, fractal_deformed], axis=0)
-
+    print(u.max())
     return img, u
 
 
