@@ -13,8 +13,8 @@ beads_params:
   save_path: '/Users/josephinelahmani/helix_mount/data/fractals_gels/all_data'
   sigma_gaussian_min: 5.0
   sigma_gaussian_max: 10.0
-  alpha_gaussian_min: 2.0
-  alpha_gaussian_max: 10.0
+  strain_gaussian_min: 0.01
+  strain_gaussian_max: 0.08
   alpha_rigid_min: -5
   alpha_rigid_max: 5
   beta_rigid_min: -5

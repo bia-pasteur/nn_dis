@@ -23,6 +23,7 @@ from tqdm import tqdm
 
 import network
 from config import TrainConfig
+from experiments.src.plot_functions import save_loss_curves
 from scripts.dataset import (
     TractionDataset,
     get_intensity_transforms,
@@ -354,13 +355,16 @@ def main(train_config: TrainConfig):
             output_dir / "logs_validation.csv"
         )
 
+        # Live loss curves (PNG overwritten at every epoch)
+        save_loss_curves(logs_train, logs_validation, output_dir)
+
         avg_loss = epoch_log_validation["loss"]
 
         # Save periodic checkpoints
         if (epoch + 1) % train_config.save_every == 0:
             checkpoint_path = output_dir / f"checkpoint_epoch{epoch + 1}.pt"
             torch.save(model.state_dict(), checkpoint_path)
-            print(f"Checkpoint saved to {checkpoint_path}")
+            print(f"Checkpoint saved to {checkpoint_path}", flush=True)
 
         # Save best model
         if avg_loss < best_loss:

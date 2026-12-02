@@ -435,19 +435,20 @@ def generate_random_gaussian_displacement(
     shape: list[int],
     sigma_min: float,
     sigma_max: float,
-    alpha_min: float,
-    alpha_max: float,
+    strain_min: float,
+    strain_max: float,
     scale_z: float,
     rng: np.random.Generator,
     truncate: float = 4.0,
 ) -> np.ndarray:
-    assert sigma_min <= sigma_max and alpha_min <= alpha_max, (
+    assert sigma_min <= sigma_max and strain_min <= strain_max, (
         "Min values must be <= max values, check config file!"
     )
     assert len(shape) == 3
 
     sigma = rng.uniform(sigma_min, sigma_max)
-    alpha = rng.uniform(alpha_min, alpha_max)
+    strain = rng.uniform(strain_min, strain_max)
+    alpha = strain * sigma * np.sqrt(2)
 
     sigma_vox = (sigma / scale_z, sigma, sigma)
     std_theory = filtered_noise_std(sigma_vox, truncate)
@@ -567,8 +568,8 @@ def rigid_and_gaussian_displacement(
     translation_max: float,
     sigma_gaussian_min: float,
     sigma_gaussian_max: float,
-    alpha_gaussian_min: float,
-    alpha_gaussian_max: float,
+    strain_gaussian_min: float,
+    strain_gaussian_max: float,
     scale_z: float,
 ):
     """
@@ -608,7 +609,7 @@ def rigid_and_gaussian_displacement(
         and gamma_min < gamma_max
         and translation_min < translation_max
         and sigma_gaussian_min < sigma_gaussian_max
-        and alpha_gaussian_min < alpha_gaussian_max
+        and strain_gaussian_min < strain_gaussian_max
     ), "Min values must be inferior to max values, check config file !"
 
     u_rigid = rigid_displacement(
@@ -629,8 +630,8 @@ def rigid_and_gaussian_displacement(
         shape=shape,
         sigma_min=sigma_gaussian_min,
         sigma_max=sigma_gaussian_max,
-        alpha_min=alpha_gaussian_min,
-        alpha_max=alpha_gaussian_max,
+        strain_min=strain_gaussian_min,
+        strain_max=strain_gaussian_max,
         scale_z=scale_z,
         rng=rng,
     )

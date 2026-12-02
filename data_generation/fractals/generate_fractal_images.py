@@ -33,8 +33,8 @@ def create_full_fractal_image(
     freq_max_dis: float | None = None,
     sigma_gaussian_min: float | None = None,
     sigma_gaussian_max: float | None = None,
-    alpha_gaussian_min: float | None = None,
-    alpha_gaussian_max: float | None = None,
+    strain_gaussian_min: float | None = None,
+    strain_gaussian_max: float | None = None,
     alpha_rigid_min: float | None = None,
     alpha_rigid_max: float | None = None,
     beta_rigid_min: float | None = None,
@@ -70,8 +70,8 @@ def create_full_fractal_image(
         freq_max_dis (float | None, optional): Perlin noise maximum frequency. Defaults to None.
         sigma_gaussian_min (float | None, optional): Gaussian minimum filter sigma. Defaults to None.
         sigma_gaussian_max (float | None, optional): Gaussian maximum filter sigma. Defaults to None.
-        alpha_gaussian_min (float | None, optional): Gaussian minimum magnitude. Defaults to None.
-        alpha_gaussian_max (float | None, optional): Gaussian maximum magnitude. Defaults to None.
+        strain_gaussian_min (float | None, optional): Gaussian minimum magnitude. Defaults to None.
+        strain_gaussian_max (float | None, optional): Gaussian maximum magnitude. Defaults to None.
         alpha_rigid_min (float | None, optional): Rigid minimum rotation angle around z (degrees). Defaults to None.
         alpha_rigid_max (float | None, optional): Rigid maximum rotation angle around z (degrees). Defaults to None.
         beta_rigid_min (float | None, optional): Rigid minimum rotation angle around y (degrees). Defaults to None.
@@ -105,8 +105,8 @@ def create_full_fractal_image(
     gaussian_params = [
         sigma_gaussian_min,
         sigma_gaussian_max,
-        alpha_gaussian_min,
-        alpha_gaussian_max,
+        strain_gaussian_min,
+        strain_gaussian_max,
     ]
     rigid_params = [
         alpha_rigid_min,
@@ -173,8 +173,8 @@ def create_full_fractal_image(
                 translation_max=translation_max,
                 sigma_gaussian_min=sigma_gaussian_min,
                 sigma_gaussian_max=sigma_gaussian_max,
-                alpha_gaussian_min=alpha_gaussian_min,
-                alpha_gaussian_max=alpha_gaussian_max,
+                strain_gaussian_min=strain_gaussian_min,
+                strain_gaussian_max=strain_gaussian_max,
                 rng=rng,
                 scale_z=shape[1] / shape[0],
             )
@@ -210,8 +210,8 @@ def create_full_fractal_image(
                 shape=shape,
                 sigma_min=sigma_gaussian_min,
                 sigma_max=sigma_gaussian_max,
-                alpha_min=alpha_gaussian_min,
-                alpha_max=alpha_gaussian_max,
+                strain_min=strain_gaussian_min,
+                strain_max=strain_gaussian_max,
                 scale_z=shape[1] / shape[0],
                 rng=rng,
             )
@@ -250,7 +250,6 @@ def create_full_fractal_image(
     )
 
     img = np.stack([fractal_img, fractal_deformed], axis=0)
-    print(u.max())
     return img, u
 
 
@@ -276,8 +275,8 @@ def main(fractal_params: FractalParams):
                 freq_max_dis=fractal_params.freq_max_dis,
                 sigma_gaussian_min=fractal_params.sigma_gaussian_min,
                 sigma_gaussian_max=fractal_params.sigma_gaussian_max,
-                alpha_gaussian_min=fractal_params.alpha_gaussian_min,
-                alpha_gaussian_max=fractal_params.alpha_gaussian_max,
+                strain_gaussian_min=fractal_params.strain_gaussian_min,
+                strain_gaussian_max=fractal_params.strain_gaussian_max,
                 alpha_rigid_min=fractal_params.alpha_rigid_min,
                 alpha_rigid_max=fractal_params.alpha_rigid_max,
                 beta_rigid_min=fractal_params.beta_rigid_min,
@@ -300,6 +299,12 @@ def main(fractal_params: FractalParams):
                 os.path.join(output_dir, f"fractal_{seed}_{n_functions}_funcs_img.npy"),
                 img,
             )
+
+            # import napari
+
+            # viewer = napari.Viewer()
+            # viewer.add_image(img, scale=[4.0, 1.0, 1.0])
+            # napari.run()
 
 
 if __name__ == "__main__":

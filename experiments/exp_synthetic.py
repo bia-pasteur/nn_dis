@@ -11,7 +11,8 @@ FOLDER_SYNTH_IMG = Path("/Users/josephinelahmani/Desktop/data/dataset_3d")
 PATH_OF_RESULTS = Path("/Users/josephinelahmani/Desktop/nn_dis/data/computed_flows")
 PATHS_TO_MODELS = {
     "train 14_ter": "/Users/josephinelahmani/Desktop/nn_dis/results//train_14_ter",
-    "train 24": "/Users/josephinelahmani/Desktop/nn_dis/results//train_24",
+    "train 25": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25",
+    "train 25 bis": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_bis",
 }
 OF_FUNCTIONS = ["fista", "hs", "tvl1", "ilk"]
 SAVE_DIR_PLOTS = Path("/Users/josephinelahmani/Desktop/nn_dis/results/plots")

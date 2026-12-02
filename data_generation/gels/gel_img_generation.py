@@ -122,8 +122,8 @@ def main(
                 translation_max=beads_params.translation_max,
                 sigma_gaussian_min=beads_params.sigma_gaussian_min,
                 sigma_gaussian_max=beads_params.sigma_gaussian_max,
-                alpha_gaussian_min=beads_params.alpha_gaussian_min,
-                alpha_gaussian_max=beads_params.alpha_gaussian_max,
+                strain_gaussian_min=beads_params.strain_gaussian_min,
+                strain_gaussian_max=beads_params.strain_gaussian_max,
                 rng=rng,
                 scale_z=beads_params.nx / beads_params.nz,
             )
@@ -157,38 +157,30 @@ def main(
                     u,
                 )
 
-    # import napari
+                # import napari
 
-    # if u.shape[0] != 3 and u.shape[-1] == 3:
-    #     u = np.moveaxis(u, -1, 0)
+                # scale = (4.0, 1.0, 1.0)
 
-    # scale = (4.0, 1.0, 1.0)
+                # viewer = napari.Viewer()
 
-    # viewer = napari.Viewer()
+                # viewer.add_image(
+                #     img,
+                #     scale=scale,
+                # )
 
-    # viewer.add_image(
-    #     img,
-    #     colormap="gray",
-    #     scale=scale,
-    # )
+                # comp_names = ["u_z", "u_y", "u_x"]
+                # for i, name in enumerate(comp_names):
+                #     comp = u[i]
+                #     print(comp.max())
+                #     viewer.add_image(
+                #         comp,
+                #         name=name,
+                #         scale=scale,
+                #     )
 
-    # comp_names = ["u_z", "u_y", "u_x"]
-    # for i, name in enumerate(comp_names):
-    #     comp = u[i]
-    #     vmax = float(np.abs(comp).max()) or 1.0
-    #     viewer.add_image(
-    #         comp,
-    #         name=name,
-    #         colormap="coolwarm",
-    #         contrast_limits=(-vmax, vmax),
-    #         scale=scale,
-    #     )
+                # viewer.grid.enabled = True
 
-    # viewer.grid.enabled = True
-    # viewer.grid.shape = (2, 3)
-    # viewer.grid.stride = 1
-
-    # napari.run()
+                # napari.run()
 
 
 if __name__ == "__main__":
