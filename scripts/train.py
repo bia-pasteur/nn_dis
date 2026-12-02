@@ -52,7 +52,7 @@ def save_loss_curves(
     output_dir: str | Path,
 ):
     """
-    Save a live plot of the training and validation losses, regenerated at
+    Save a live plot of the training and validation total loss, regenerated at
     every epoch so the PNG can be opened and refreshed while training runs.
 
     Args:
@@ -60,71 +60,25 @@ def save_loss_curves(
         logs_validation (dict): Accumulated validation logs.
         output_dir (str | Path): Directory where the PNG is written.
     """
-    epochs = np.arange(1, len(logs_train.get("loss", [])) + 1)
-    if epochs.size == 0:
+    train_values = logs_train.get("loss", [])
+    val_values = logs_validation.get("loss", [])
+
+    n_epochs = min(len(train_values), len(val_values))
+    if n_epochs == 0:
         return
 
-    palette = [
-        "#257de0",
-        "#f47230",
-        "#00b894",
-        "#f2a600",
-        "#ee7fac",
-        "#008a17",
-        "#6a4ce2",
-        "#ec4647",
-    ]
+    epochs = np.arange(1, n_epochs + 1)
 
-    fig, (ax_total, ax_comp) = plt.subplots(2, 1, figsize=(9, 8), sharex=True)
-    fig.patch.set_facecolor("white")
+    fig, ax = plt.subplots(figsize=(8, 5))
 
-    ax_total.plot(
-        epochs,
-        logs_train["loss"],
-        color=palette[0],
-        linewidth=1.8,
-        label="train",
-    )
-    ax_total.plot(
-        epochs,
-        logs_validation["loss"],
-        color=palette[1],
-        linewidth=1.8,
-        label="val",
-    )
-    ax_total.set_ylabel("total loss")
-    ax_total.set_yscale("symlog")
-    ax_total.set_title("Training progress")
-    ax_total.legend(frameon=False)
-    ax_total.grid(alpha=0.25, linewidth=0.5)
-    ax_total.tick_params(colors="#666666", labelsize=9)
+    ax.plot(epochs, train_values[:n_epochs], label="Train loss", color="blue")
+    ax.plot(epochs, val_values[:n_epochs], label="Validation loss", color="red")
 
-    components = ["loss_mse", "loss_grad", "loss_hess", "loss_gt", "loss_strain"]
-    for i, key in enumerate(components):
-        if logs_train.get(key):
-            ax_comp.plot(
-                epochs,
-                logs_train[key],
-                color=palette[i % len(palette)],
-                linewidth=1.5,
-                label=f"train {key}",
-            )
-        if logs_validation.get(key):
-            ax_comp.plot(
-                epochs,
-                logs_validation[key],
-                color=palette[i % len(palette)],
-                linewidth=1.5,
-                linestyle="--",
-                alpha=0.6,
-                label=f"val {key}",
-            )
-    ax_comp.set_xlabel("epoch")
-    ax_comp.set_ylabel("component loss")
-    ax_comp.set_yscale("symlog")
-    ax_comp.legend(frameon=False, fontsize=7, ncols=2)
-    ax_comp.grid(alpha=0.25, linewidth=0.5)
-    ax_comp.tick_params(colors="#666666", labelsize=9)
+    ax.set_title("Total loss")
+    ax.set_xlabel("Epoch")
+    ax.set_ylabel("Loss")
+    ax.legend()
+    ax.grid(True, alpha=0.3)
 
     fig.tight_layout()
     fig.savefig(Path(output_dir) / "loss_curves.png", dpi=120)
