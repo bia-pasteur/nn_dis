@@ -1,5 +1,5 @@
 train_config:
-    output_dir: '/pasteur/helix/projects/bia/jlahmani/nn_dis/results/train_25_bis'
+    output_dir: '/pasteur/helix/projects/bia/jlahmani/nn_dis/results/train_25_ter'
     epochs: 1000
     workers: 4
     batch_size: 10
@@ -10,7 +10,7 @@ train_config:
     gt_param: 1.0
     gt_decay: True
     gt_decay_start_epoch: 100
-    gt_decay_end_epoch: 300
+    gt_decay_end_epoch: 500
     gpu: 0
     save_every: 100
     features: [16, 32, 32, 64, 64]

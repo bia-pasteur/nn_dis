@@ -94,7 +94,7 @@ def create_full_fractal_image(
           field (uz, uy, ux), in voxel units.
     """
 
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng([seed, n_functions])
 
     perlin_params = [
         amplitude_min_dis,
@@ -139,8 +139,6 @@ def create_full_fractal_image(
         "Incomplete rigid deformation parameters! You must pass all 4 parameters: "
         "alpha_rigid_min, alpha_rigid_max, beta_rigid_min, beta_rigid_max, gamma_rigid_min, gamma_rigid_max, translation_min, translation_max."
     )
-
-    rng = np.random.default_rng(seed)
 
     fractal_img = generate_fractal_image(
         rng=rng,
@@ -254,8 +252,8 @@ def create_full_fractal_image(
 
 
 def main(fractal_params: FractalParams):
-    for seed in range(fractal_params.seeds):
-        for n_functions in fractal_params.nb_functions:
+    for n_functions in fractal_params.nb_functions:
+        for seed in range(fractal_params.seeds):
             img, u = create_full_fractal_image(
                 seed=seed,
                 n_functions=n_functions,

@@ -93,9 +93,9 @@ def main(
     beads_params: GelParams,
 ):
 
-    for seed in range(beads_params.seeds):
-        for n_beads in beads_params.n_beads:
-            rng = np.random.default_rng(beads_params.seeds)
+    for n_beads in beads_params.n_beads:
+        for seed in range(beads_params.seeds):
+            rng = np.random.default_rng([seed, n_beads])
             shape = (beads_params.nz, beads_params.ny, beads_params.nx)
             dz = beads_params.nx / beads_params.nz
 
