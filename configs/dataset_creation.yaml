@@ -1,4 +1,4 @@
 dataset_creation: 
-    folder: '/pasteur/helix/projects/bia/jlahmani/data/fractals_gels/all_data'
+    folder: '/pasteur/helix/projects/bia/jlahmani/data/fractals_gels/frac_gels_bigger/all_data_bigger'
     seed: 42
     gap_max: 7

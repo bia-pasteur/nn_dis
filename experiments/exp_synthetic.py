@@ -13,6 +13,9 @@ PATHS_TO_MODELS = {
     "train 14_ter": "/Users/josephinelahmani/Desktop/nn_dis/results//train_14_ter",
     "train 25": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25",
     "train 25 bis": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_bis",
+    "train 25 ter": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_ter",
+    "train 25 4": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_4",
+    "train 25 5": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_5",
 }
 OF_FUNCTIONS = ["fista", "hs", "tvl1", "ilk"]
 SAVE_DIR_PLOTS = Path("/Users/josephinelahmani/Desktop/nn_dis/results/plots")

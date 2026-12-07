@@ -9,8 +9,8 @@ beads_params:
   n_beads: [1000, 2000]
   noise_std: 0.02
   blur_sigma: [0.2, 0.7, 0.7]
-  seeds: 80
-  save_path: '/Users/josephinelahmani/helix_mount/data/fractals_gels/all_data'
+  seeds: 96
+  save_path: '/Users/josephinelahmani/helix_mount/data/fractals_gels/all_data_bigger'
   sigma_gaussian_min: 5.0
   sigma_gaussian_max: 10.0
   strain_gaussian_min: 0.01

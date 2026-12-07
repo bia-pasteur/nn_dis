@@ -1,6 +1,6 @@
 fractal_params:
-  save_dir: '/Users/josephinelahmani/helix_mount/data/fractals_gels/all_data'
-  seeds: 62
+  save_dir: '/Users/josephinelahmani/helix_mount/data/fractals_gels/all_data_bigger'
+  seeds: 86
   nb_functions: [10, 11, 12, 13, 14, 15, 16, 17, 18]
   nb_iterations: 500000
   min_singular_value: 0.1

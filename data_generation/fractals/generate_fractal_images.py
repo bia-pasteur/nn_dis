@@ -253,7 +253,7 @@ def create_full_fractal_image(
 
 def main(fractal_params: FractalParams):
     for n_functions in fractal_params.nb_functions:
-        for seed in range(fractal_params.seeds):
+        for seed in range(77, fractal_params.seeds):
             img, u = create_full_fractal_image(
                 seed=seed,
                 n_functions=n_functions,
