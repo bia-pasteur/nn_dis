@@ -16,10 +16,10 @@ train_config:
     features: [16, 32, 32, 64, 64]
     flow_multiplier: 10
     model_type: 'aniso'
-    train_data: '/pasteur/helix/projects/bia/jlahmani/data/fractals_gels/train'
-    val_data: '/pasteur/helix/projects/bia/jlahmani/data/fractals_gels/val'
+    train_data: '/pasteur/helix/projects/bia/jlahmani/data/fractals_gels/frac_gels/train'
+    val_data: '/pasteur/helix/projects/bia/jlahmani/data/fractals_gels/frac_gels/val'
     reduction: "mean"
     channel: null
     mask: False
-    path_gt: '/pasteur/helix/projects/bia/jlahmani/data/fractals_gels/all_data'
+    path_gt: '/pasteur/helix/projects/bia/jlahmani/data/fractals_gels/frac_gels/all_data'
     seed: 0

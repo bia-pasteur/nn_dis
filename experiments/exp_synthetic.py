@@ -11,11 +11,11 @@ FOLDER_SYNTH_IMG = Path("/Users/josephinelahmani/Desktop/data/dataset_3d")
 PATH_OF_RESULTS = Path("/Users/josephinelahmani/Desktop/nn_dis/data/computed_flows")
 PATHS_TO_MODELS = {
     "train 14_ter": "/Users/josephinelahmani/Desktop/nn_dis/results//train_14_ter",
-    "train 25": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25",
-    "train 25 bis": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_bis",
-    "train 25 ter": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_ter",
-    "train 25 4": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_4",
-    "train 25 5": "/Users/josephinelahmani/Desktop/nn_dis/results//train_25_5",
+    "train 26": "/Users/josephinelahmani/Desktop/nn_dis/results//train_26",
+    "train 26 bis": "/Users/josephinelahmani/Desktop/nn_dis/results//train_26_bis",
+    "train 26 ter": "/Users/josephinelahmani/Desktop/nn_dis/results//train_26_ter",
+    "train 26 4": "/Users/josephinelahmani/Desktop/nn_dis/results//train_26_4",
+    "train 26 5": "/Users/josephinelahmani/Desktop/nn_dis/results//train_26_5",
 }
 OF_FUNCTIONS = ["fista", "hs", "tvl1", "ilk"]
 SAVE_DIR_PLOTS = Path("/Users/josephinelahmani/Desktop/nn_dis/results/plots")
